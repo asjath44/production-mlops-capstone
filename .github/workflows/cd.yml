@@ -1,0 +1,19 @@
+# CD example — NOT wired to any real registry/cluster. It shows the shape of
+# a deployment pipeline: build, tag by commit, push, deploy, smoke test.
+# Requires registry/cluster secrets that are intentionally not configured.
+name: CD (example)
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t production-mlops-capstone:${{ github.sha }} .
+      - name: Push image (example)
+        run: echo "docker push <registry>/production-mlops-capstone:${{ github.sha }}"
+      - name: Deploy canary (example)
+        run: echo "kubectl set image deployment/churn-api api=<registry>/production-mlops-capstone:${{ github.sha }}"
+      - name: Smoke test (example)
+        run: echo "curl -f https://<staging-host>/health"
