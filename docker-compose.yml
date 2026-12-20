@@ -1,0 +1,22 @@
+# Local stack: API + retraining worker + a Postgres stand-in for the
+# tracking/registry store. The code itself is file-backed for the demo;
+# the db service shows where the registry would live in production.
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      MLOPS_API_KEY: ${MLOPS_API_KEY:-demo-key}
+    depends_on: [db]
+  worker:
+    build: .
+    command: ["python", "scripts/train.py", "800"]
+    volumes: ["./storage:/app/storage", "./models:/app/models"]
+    profiles: ["jobs"]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mlops
+      POSTGRES_USER: mlops
+      POSTGRES_PASSWORD: local-only
+    ports: ["5432:5432"]
