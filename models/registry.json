@@ -1,0 +1,366 @@
+{
+  "versions": [
+    {
+      "version": 1,
+      "name": "champion-logistic",
+      "stage": "archived",
+      "metrics": {
+        "auc": 0.7462,
+        "pr_auc": 0.2805,
+        "log_loss": 0.3081,
+        "brier": 0.0898,
+        "accuracy": 0.8897,
+        "recall_at_0.5": 0.0331,
+        "churn_rate": 0.1107,
+        "mean_prediction": 0.1169,
+        "n": 3000,
+        "slice_auc": {
+          "east": 0.7674,
+          "north": 0.7446,
+          "south": 0.7682,
+          "west": 0.6992
+        },
+        "slice_auc_gap": 0.069
+      },
+      "params": {
+        "model": "logistic"
+      },
+      "dataset_sha256": "5bf9efb61f171b590960e5def7b7a8d13639fbf64ecc70fd79ed11cac6341e0e",
+      "artifact": "v1.joblib",
+      "gate_result": {
+        "passed": true,
+        "gates": {
+          "min_auc": {
+            "value": 0.7462,
+            "threshold": 0.68,
+            "passed": true
+          },
+          "slice_fairness": {
+            "value": 0.069,
+            "threshold": 0.12,
+            "passed": true
+          },
+          "p95_latency_ms": {
+            "value": 0.532,
+            "threshold": 50.0,
+            "passed": true
+          },
+          "data_quality": {
+            "value": true,
+            "threshold": true,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "version": 2,
+      "name": "challenger-gb",
+      "stage": "staging",
+      "metrics": {
+        "auc": 0.7379,
+        "pr_auc": 0.2712,
+        "log_loss": 0.3113,
+        "brier": 0.0906,
+        "accuracy": 0.89,
+        "recall_at_0.5": 0.0361,
+        "churn_rate": 0.1107,
+        "mean_prediction": 0.1173,
+        "n": 3000,
+        "slice_auc": {
+          "east": 0.7552,
+          "north": 0.7322,
+          "south": 0.7634,
+          "west": 0.6985
+        },
+        "slice_auc_gap": 0.0649
+      },
+      "params": {
+        "model": "gradient_boosting"
+      },
+      "dataset_sha256": "5bf9efb61f171b590960e5def7b7a8d13639fbf64ecc70fd79ed11cac6341e0e",
+      "artifact": "v2.joblib"
+    },
+    {
+      "version": 3,
+      "name": "retrain-month8",
+      "stage": "archived",
+      "metrics": {
+        "auc": 0.7351,
+        "pr_auc": 0.3461,
+        "log_loss": 0.3932,
+        "brier": 0.1216,
+        "accuracy": 0.843,
+        "recall_at_0.5": 0.0646,
+        "churn_rate": 0.16,
+        "mean_prediction": 0.1375,
+        "n": 3000,
+        "slice_auc": {
+          "east": 0.7795,
+          "north": 0.7185,
+          "south": 0.7287,
+          "west": 0.726
+        },
+        "slice_auc_gap": 0.061
+      },
+      "params": {
+        "model": "logistic",
+        "train_months": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "dataset_sha256": "5bf9efb61f171b590960e5def7b7a8d13639fbf64ecc70fd79ed11cac6341e0e",
+      "artifact": "v3.joblib",
+      "gate_result": {
+        "passed": true,
+        "gates": {
+          "min_auc": {
+            "value": 0.7351,
+            "threshold": 0.68,
+            "passed": true
+          },
+          "slice_fairness": {
+            "value": 0.061,
+            "threshold": 0.12,
+            "passed": true
+          },
+          "p95_latency_ms": {
+            "value": 0.464,
+            "threshold": 50.0,
+            "passed": true
+          },
+          "data_quality": {
+            "value": true,
+            "threshold": true,
+            "passed": true
+          },
+          "vs_champion_auc_gain": {
+            "value": 0.001,
+            "threshold": -0.005,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "version": 4,
+      "name": "retrain-month10",
+      "stage": "production",
+      "metrics": {
+        "auc": 0.6906,
+        "pr_auc": 0.4762,
+        "log_loss": 0.5768,
+        "brier": 0.1924,
+        "accuracy": 0.7197,
+        "recall_at_0.5": 0.131,
+        "churn_rate": 0.2927,
+        "mean_prediction": 0.2234,
+        "n": 3000,
+        "slice_auc": {
+          "east": 0.7125,
+          "north": 0.7065,
+          "south": 0.6592,
+          "west": 0.6863
+        },
+        "slice_auc_gap": 0.0533
+      },
+      "params": {
+        "model": "logistic",
+        "train_months": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "dataset_sha256": "5bf9efb61f171b590960e5def7b7a8d13639fbf64ecc70fd79ed11cac6341e0e",
+      "artifact": "v4.joblib",
+      "gate_result": {
+        "passed": true,
+        "gates": {
+          "min_auc": {
+            "value": 0.6906,
+            "threshold": 0.68,
+            "passed": true
+          },
+          "slice_fairness": {
+            "value": 0.0533,
+            "threshold": 0.12,
+            "passed": true
+          },
+          "p95_latency_ms": {
+            "value": 0.565,
+            "threshold": 50.0,
+            "passed": true
+          },
+          "data_quality": {
+            "value": true,
+            "threshold": true,
+            "passed": true
+          },
+          "vs_champion_auc_gain": {
+            "value": 0.0093,
+            "threshold": -0.005,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "version": 5,
+      "name": "bad-shuffled-labels",
+      "stage": "development",
+      "metrics": {
+        "auc": 0.5043,
+        "pr_auc": 0.2979,
+        "log_loss": 0.6136,
+        "brier": 0.2107,
+        "accuracy": 0.705,
+        "recall_at_0.5": 0.0034,
+        "churn_rate": 0.295,
+        "mean_prediction": 0.29,
+        "n": 3000,
+        "slice_auc": {
+          "east": 0.5491,
+          "north": 0.4824,
+          "south": 0.4945,
+          "west": 0.5028
+        },
+        "slice_auc_gap": 0.0667
+      },
+      "params": {
+        "model": "gradient_boosting",
+        "shuffle_labels": true
+      },
+      "dataset_sha256": "5bf9efb61f171b590960e5def7b7a8d13639fbf64ecc70fd79ed11cac6341e0e",
+      "artifact": "v5.joblib",
+      "gate_result": {
+        "passed": false,
+        "gates": {
+          "min_auc": {
+            "value": 0.5043,
+            "threshold": 0.68,
+            "passed": false
+          },
+          "slice_fairness": {
+            "value": 0.0667,
+            "threshold": 0.12,
+            "passed": true
+          },
+          "p95_latency_ms": {
+            "value": 0.446,
+            "threshold": 50.0,
+            "passed": true
+          },
+          "data_quality": {
+            "value": true,
+            "threshold": true,
+            "passed": true
+          },
+          "vs_champion_auc_gain": {
+            "value": -0.1866,
+            "threshold": -0.005,
+            "passed": false
+          }
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "event": "registered",
+      "version": 1,
+      "detail": "champion-logistic"
+    },
+    {
+      "event": "registered",
+      "version": 2,
+      "detail": "challenger-gb"
+    },
+    {
+      "event": "to_production",
+      "version": 1,
+      "detail": "all gates passed"
+    },
+    {
+      "event": "to_staging",
+      "version": 2,
+      "detail": "canary/shadow challenger"
+    },
+    {
+      "event": "registered",
+      "version": 3,
+      "detail": "retrain-month8"
+    },
+    {
+      "event": "to_staging",
+      "version": 3,
+      "detail": "retrain challenger"
+    },
+    {
+      "event": "archived",
+      "version": 1,
+      "detail": "superseded by v3"
+    },
+    {
+      "event": "to_production",
+      "version": 3,
+      "detail": "all gates passed"
+    },
+    {
+      "event": "registered",
+      "version": 4,
+      "detail": "retrain-month10"
+    },
+    {
+      "event": "to_staging",
+      "version": 4,
+      "detail": "retrain challenger"
+    },
+    {
+      "event": "archived",
+      "version": 3,
+      "detail": "superseded by v4"
+    },
+    {
+      "event": "to_production",
+      "version": 4,
+      "detail": "all gates passed"
+    },
+    {
+      "event": "registered",
+      "version": 5,
+      "detail": "bad-shuffled-labels"
+    },
+    {
+      "event": "promotion_rejected",
+      "version": 5,
+      "detail": "failed gates: ['min_auc', 'vs_champion_auc_gain']"
+    },
+    {
+      "event": "rolled_back_from",
+      "version": 4,
+      "detail": "restoring v3"
+    },
+    {
+      "event": "rollback",
+      "version": 3,
+      "detail": "manual rollback"
+    },
+    {
+      "event": "archived",
+      "version": 3,
+      "detail": "superseded by v4"
+    },
+    {
+      "event": "to_production",
+      "version": 4,
+      "detail": "re-promoted after rollback drill"
+    }
+  ]
+}

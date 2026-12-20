@@ -1,0 +1,53 @@
+{
+  "model_name": "churn-scoring-production",
+  "production_version": 4,
+  "algorithm": "Logistic regression (retrained on recent months); gradient-boosting challenger for canary/shadow",
+  "training_data": "Synthetic monthly churn snapshots, 36,000 rows, months 0-11, covariate drift month 7+, concept drift month 8+, labels delayed one month",
+  "dataset_sha256": "5bf9efb61f171b590960e5def7b7a8d13639fbf64ecc70fd79ed11cac6341e0e",
+  "metrics_months_10_11": {
+    "auc": 0.6895,
+    "pr_auc": 0.4798,
+    "log_loss": 0.5773,
+    "brier": 0.1933,
+    "accuracy": 0.721,
+    "recall_at_0.5": 0.1384,
+    "churn_rate": 0.295,
+    "mean_prediction": 0.227,
+    "n": 6000,
+    "slice_auc": {
+      "east": 0.6949,
+      "north": 0.6842,
+      "south": 0.6839,
+      "west": 0.7018
+    },
+    "slice_auc_gap": 0.0179
+  },
+  "original_champion_metrics_months_10_11": {
+    "auc": 0.6712,
+    "pr_auc": 0.4629,
+    "log_loss": 0.618,
+    "brier": 0.2032,
+    "accuracy": 0.7147,
+    "recall_at_0.5": 0.0921,
+    "churn_rate": 0.295,
+    "mean_prediction": 0.1899,
+    "n": 6000,
+    "slice_auc": {
+      "east": 0.6744,
+      "north": 0.6668,
+      "south": 0.6689,
+      "west": 0.6829
+    },
+    "slice_auc_gap": 0.0161
+  },
+  "promotion_gates": [
+    "min AUC 0.68",
+    "region slice AUC gap <= 0.12",
+    "p95 latency <= 50 ms",
+    "data quality passed",
+    "AUC gain vs champion >= -0.005"
+  ],
+  "intended_use": "Portfolio demonstration of a production MLOps lifecycle; not for real customer decisions",
+  "limitations": "Synthetic data, injected drift, file-backed registry/tracking, local simulation only",
+  "synthetic": true
+}
