@@ -1,0 +1,7 @@
+month,production_version,max_psi,worst_feature,prediction_psi,mean_prediction,auc,original_champion_auc,churn_rate,alerts
+6,1,0.0055,days_since_login,0.0044,0.1169,0.7462,0.7462,0.1107,
+7,1,0.0688,price_increase_pct,0.041,0.1382,0.7341,0.7341,0.16,
+8,1,0.2611,price_increase_pct,0.1426,0.1605,0.6627,0.6627,0.2533,feature_drift_psi:price_increase_pct=0.261>=0.2;auc_drop:0.084>=0.05
+9,3,0.5603,price_increase_pct,0.3208,0.1904,0.6813,0.6809,0.2927,feature_drift_psi:price_increase_pct=0.560>=0.2;prediction_drift_psi=0.321;auc_drop:0.054>=0.05
+10,3,0.545,price_increase_pct,0.3526,0.1964,0.6725,0.6707,0.295,feature_drift_psi:price_increase_pct=0.545>=0.2;prediction_drift_psi=0.353;auc_drop:0.063>=0.05
+11,4,0.574,price_increase_pct,0.7762,0.2246,0.6909,0.6715,0.295,feature_drift_psi:price_increase_pct=0.574>=0.2;prediction_drift_psi=0.776
