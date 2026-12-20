@@ -13,6 +13,27 @@ gates, canary/shadow serving, drift monitoring, retraining loop and rollback
 
 ![Architecture](reports/figures/architecture.png)
 
+## Regional real-world use cases
+
+Designed for regulated, always-on ML services in **Singapore, Japan and the
+Middle East** (and similar settings in India), for example:
+
+- **Singapore / Japan:** banks and telecoms running churn or risk models
+  that must pass promotion gates, canary release and rollback drills before
+  reaching all customers.
+- **Middle East:** telecom and banking teams whose customer behaviour shifts
+  around Ramadan/Eid and salary cycles — exactly the drift this lifecycle
+  detects and retrains through.
+- **India / Sri Lanka:** growing fintech and telecom teams moving from
+  notebook models to monitored production services with an audit trail.
+
+**Adaptation notes:** the churn data and drift schedule here are synthetic
+and the registry/feature store are local file-backed implementations. A real
+deployment would use the organisation's own labelled data, managed registry
+and monitoring services, local-language customer features where relevant,
+and local data-protection and data-residency checks before any customer
+data is used. No real regional data was used in this project.
+
 ## Results at a glance (measured, full lifecycle run)
 
 | Stage | Result |
