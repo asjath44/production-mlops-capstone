@@ -1,6 +1,6 @@
-# Production MLOps Capstone — Churn Scoring Lifecycle
+# MLOps Lifecycle Simulation — Churn Scoring
 
-An end-to-end production ML system, simulated locally: data pipeline with
+A local simulation of the ML lifecycle: data pipeline with
 drift, feature store, experiment tracking, model registry with promotion
 gates, canary/shadow serving, drift monitoring, retraining loop and rollback
 — around a customer-churn scoring model.
@@ -24,8 +24,7 @@ Look for a deliberately bad model being rejected and a rollback restoring the pr
 
 ## Regional real-world use cases
 
-Designed for regulated, always-on ML services in **Singapore, Japan and the
-Middle East** (and similar settings in India), for example:
+Examples of where this pattern could be useful, not deployments or customer work:
 
 - **Singapore / Japan:** banks and telecoms running churn or risk models
   that must pass promotion gates, canary release and rollback drills before
