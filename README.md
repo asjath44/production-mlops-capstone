@@ -11,6 +11,15 @@ gates, canary/shadow serving, drift monitoring, retraining loop and rollback
 > are **example manifests that were never applied**. Everything runs offline
 > on CPU, no API key or cloud account required.
 
+## Try the lifecycle demo
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/lifecycle_demo.py
+```
+
+Look for a deliberately bad model being rejected and a rollback restoring the previous version. The [results below](#results-at-a-glance-measured-full-lifecycle-run) come from a local simulation with synthetic data, not a live deployment. The [runbook](#runbook) explains how to check which model is serving.
+
 ![Architecture](reports/figures/architecture.png)
 
 ## Regional real-world use cases
